@@ -80,8 +80,8 @@ public sealed class MicProcessor : IDisposable
         readonly float[] _in = new float[Frame], _out = new float[Frame];
         int _pos = Frame;
         readonly BiQuadFilter _hp = BiQuadFilter.HighPassFilter(48000, 90, 0.707f);
-        readonly BiQuadFilter _shelf = BiQuadFilter.LowShelf(48000, 150, 1f, 0);
-        readonly BiQuadFilter _pres = BiQuadFilter.PeakingEQ(48000, 3000, 1f, 0);
+        BiQuadFilter _shelf = BiQuadFilter.LowShelf(48000, 150, 1f, 0);
+        BiQuadFilter _pres = BiQuadFilter.PeakingEQ(48000, 3000, 1f, 0);
         float _bass = float.NaN, _clar = float.NaN;
         volatile float _peak;
 
@@ -116,8 +116,8 @@ public sealed class MicProcessor : IDisposable
                 got += r;
             }
 
-            if (_bass != BassDb) { _bass = BassDb; _shelf.SetLowShelf(48000, 150, 1f, _bass); }
-            if (_clar != ClarityDb) { _clar = ClarityDb; _pres.SetPeakingEq(48000, 3000, 1f, _clar); }
+            if (_bass != BassDb) { _bass = BassDb; _shelf = BiQuadFilter.LowShelf(48000, 150, 1f, _bass); }
+            if (_clar != ClarityDb) { _clar = ClarityDb; _pres = BiQuadFilter.PeakingEQ(48000, 3000, 1f, _clar); }
 
             if (Noise)
             {

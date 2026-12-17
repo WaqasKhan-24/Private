@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO;
 using NAudio.CoreAudioApi;
 namespace InterpreterAudio;
 
