@@ -30,7 +30,7 @@ public static class AppRouter
                 for (int i = 0; i < sm.Sessions.Count; i++)
                 {
                     var s = sm.Sessions[i];
-                    if (s.IsSystemSoundsSession || s.State == AudioSessionState.AudioSessionStateExpired) continue;
+                    if (s.IsSystemSoundsSession) continue;
                     int pid = (int)s.GetProcessID;
                     if (pid == 0 || pid == me) continue;
                     try { result.TryAdd(Process.GetProcessById(pid).ProcessName, dev.ID); } catch { }
