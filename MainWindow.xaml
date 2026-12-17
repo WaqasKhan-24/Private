@@ -1,0 +1,60 @@
+<Window x:Class="InterpreterAudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="Root" Title="Interpreter Audio" Width="640" Height="760" MinWidth="560" FontSize="14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,0,12">
+
+            <GroupBox Header="Microphone clean-up" Margin="12,12,12,0" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="Your microphone"/>
+                    <ComboBox x:Name="MicBox" ItemsSource="{Binding ElementName=Root,Path=MicDevices}" DisplayMemberPath="Name" Margin="0,2,0,8"/>
+                    <TextBlock Text="Send cleaned sound to (virtual cable input, e.g. CABLE Input)"/>
+                    <ComboBox x:Name="OutBox" ItemsSource="{Binding ElementName=Root,Path=RenderDevices}" DisplayMemberPath="Name" Margin="0,2,0,8"/>
+
+                    <CheckBox x:Name="NoiseCheck" Content="Noise cancellation" IsChecked="True" Margin="0,4,0,8" Checked="Setting_Changed" Unchecked="Setting_Changed"/>
+
+                    <TextBlock Text="{Binding ElementName=BassSlider,Path=Value,StringFormat='Bass: {0:+0;-0;0} dB'}"/>
+                    <Slider x:Name="BassSlider" Minimum="-12" Maximum="12" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Slider_Changed" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="{Binding ElementName=ClaritySlider,Path=Value,StringFormat='Voice clarity (crisp): {0:+0;-0;0} dB'}"/>
+                    <Slider x:Name="ClaritySlider" Minimum="0" Maximum="10" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Slider_Changed" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="{Binding ElementName=VolumeSlider,Path=Value,StringFormat='Mic volume: {0:+0;-0;0} dB'}"/>
+                    <Slider x:Name="VolumeSlider" Minimum="-12" Maximum="12" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Slider_Changed" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Level"/>
+                    <ProgressBar x:Name="Meter" Minimum="0" Maximum="1" Height="10" Margin="0,2,0,10"/>
+
+                    <Button x:Name="StartBtn" Content="Start" Height="34" Click="Start_Click"/>
+                    <TextBlock x:Name="MicStatus" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Speaker for each app" Margin="12,12,12,0" Padding="10">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap" Text="Apps must be open and playing sound to appear. Pick a speaker for each one."/>
+                    <Button Content="Refresh app list" Click="Refresh_Click" Margin="0,8,0,8" Height="30" HorizontalAlignment="Left" Padding="14,0"/>
+                    <ItemsControl ItemsSource="{Binding ElementName=Root,Path=Apps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding ProcessName}" VerticalAlignment="Center"/>
+                                    <ComboBox Grid.Column="1" ItemsSource="{Binding ElementName=Root,Path=RenderDevices}"
+                                              DisplayMemberPath="Name" SelectedItem="{Binding Selected,Mode=TwoWay}"
+                                              DropDownClosed="AppDevice_Closed"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="RouteStatus" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </GroupBox>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
